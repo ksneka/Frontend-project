@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Expense Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #181818;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #85ec77;
+    }
+    input {
+        width: 80%;
+        padding: 10px;
+        margin: 5px 0;
+    }
+    button {
+        padding: 10px 15px;
+        margin: 10px;
+        cursor: pointer;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+    button:hover {
+        background-color: #218838;
+    }
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+    li {
+        background: #eee;
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+        /* display: flex; */
+        /* justify-content: space-between; */
+        /* align-items: center; */
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Expense Tracker</h1>
+
+    <p>Enter Expense Names</p>
+    <input type="text" id="expense names" placeholder="e.g., Coffee,Bread,Butter,Milk,Paneer">
+
+    <p>Enter Amounts</p>
+    <input type="text" id="expense amounts" placeholder="e.g., 5,20,15,10,30">
+
+    <br>
+    <button onclick="addExpenses()">Add Expenses</button>
+
+    <h2>Expenses</h2>
+    <ul id="expense list"></ul>
+
+    <h2>Total: $<span id="total">0</span></h2>
+</div>
+
+<script>
+    function addExpenses() 
+    {
+        const namesInput = document.getElementById('expense names').value;
+        const amountsInput = document.getElementById('expense amounts').value;
+
+        if (!namesInput || !amountsInput)
+         {
+            alert("Please enter both names and amounts!");
+            return;
+        }
+
+        const names = namesInput.split(',').map(n => n.trim());
+        const amounts = amountsInput.split(',').map(a => parseFloat(a.trim()));
+
+        if (names.length !== amounts.length)
+         {
+            alert("Number of names and amounts must be the same!");
+            return;
+        }
+
+        const list = document.getElementById('expense list');
+        list.innerHTML = '';
+
+        let total = 0;
+
+        for (let i = 0; i < names.length; i++) 
+        {
+            total += amounts[i];
+            const li = document.createElement('li');
+            li.innerText = `${names[i]}: $${amounts[i].toFixed(2)}`;
+            list.appendChild(li);
+        }
+
+        document.getElementById('total').innerText = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
